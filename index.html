@@ -241,130 +241,147 @@
   .text-blue { color: #2b6cb0; }
   .text-red { color: #c53030; }
 
-/* ===== Responsividade adicionada automaticamente ===== */
-html, body {
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
-img, svg, canvas, iframe {
-  max-width: 100%;
-  height: auto;
-}
-
-table {
-  width: 100%;
-}
-
-@media (max-width: 1024px) {
-  .container, .layout, .main, .content, .dashboard, .page, .wrapper {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    box-sizing: border-box !important;
-  }
-}
-
-@media (max-width: 768px) {
-  body {
-    font-size: 14px !important;
+  /* ===== MOBILE MENU ===== */
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: 1px solid #cbd5e0;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 18px;
+    cursor: pointer;
+    color: #1a365d;
   }
 
-  .container, .layout, .main, .content, .dashboard, .page, .wrapper {
-    width: 100% !important;
-    max-width: 100% !important;
-    display: block !important;
-    padding: 10px !important;
-    margin: 0 !important;
-    box-sizing: border-box !important;
+  .sidebar-overlay {
+    display: none;
   }
 
-  .sidebar, .menu-lateral, nav, aside {
-    width: 100% !important;
-    min-width: 0 !important;
-    position: relative !important;
-    left: auto !important;
-    top: auto !important;
-    height: auto !important;
-    display: block !important;
-  }
+  @media (max-width: 768px) {
+    body { overflow-x: hidden; }
+    .app {
+      display: block;
+      height: auto;
+      min-height: 100vh;
+      overflow: visible;
+    }
 
-  .cards, .grid, .row, .columns, .stats-grid {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 10px !important;
-  }
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 260px;
+      min-width: 260px;
+      z-index: 1000;
+      transform: translateX(-100%);
+      transition: transform .25s ease;
+      overflow-y: auto;
+    }
 
-  .card, .box, .panel, .stat-card, .info-card {
-    width: 100% !important;
-    min-width: 0 !important;
-    box-sizing: border-box !important;
-  }
+    .sidebar.open {
+      transform: translateX(0);
+    }
 
-  table, thead, tbody, th, td, tr {
-    box-sizing: border-box;
-  }
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 999;
+    }
 
-  .table-container, .table-responsive, .overflow-table {
-    width: 100% !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch;
-  }
+    .sidebar-overlay.open {
+      display: block;
+    }
 
-  table {
-    display: block !important;
-    overflow-x: auto !important;
-    white-space: nowrap !important;
-  }
+    .main {
+      width: 100%;
+      min-width: 0;
+      overflow: visible;
+    }
 
-  .actions, .buttons, .btn-group, .toolbar {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    gap: 8px !important;
-  }
+    .topbar {
+      padding: 12px 14px;
+      gap: 12px;
+    }
 
-  button, .btn, input[type="button"], input[type="submit"] {
-    max-width: 100% !important;
-  }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
 
-  input, select, textarea {
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-  }
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
 
-  .modal, .modal-content, .dialog, .popup {
-    width: 95% !important;
-    max-width: 95% !important;
-    margin: 20px auto !important;
-    left: auto !important;
-    right: auto !important;
-  }
+    .topbar-title {
+      font-size: 16px;
+      line-height: 1.2;
+    }
 
-  h1, h2, h3, h4 {
-    line-height: 1.3 !important;
-    word-break: break-word;
-  }
-}
+    .topbar-user {
+      display: none;
+    }
 
-@media (max-width: 480px) {
-  body {
-    font-size: 13px !important;
-  }
+    .content {
+      padding: 14px;
+      overflow-x: hidden;
+    }
 
-  .container, .layout, .main, .content, .dashboard, .page, .wrapper {
-    padding: 8px !important;
-  }
+    .cards-row {
+      flex-direction: column;
+    }
 
-  button, .btn {
-    width: 100% !important;
-  }
+    .card {
+      min-width: 0;
+      width: 100%;
+      padding: 16px;
+    }
 
-  th, td {
-    padding: 6px !important;
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      min-width: 700px;
+    }
+
+    .tabs {
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 6px;
+    }
+
+    .btn-row,
+    .actions,
+    .filters,
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    button,
+    .btn,
+    input,
+    select,
+    textarea {
+      max-width: 100%;
+    }
+
+    .modal-box,
+    .modal-content {
+      width: calc(100% - 24px) !important;
+      max-width: 100% !important;
+      margin: 20px auto !important;
+    }
   }
-}
-/* ===== Fim da responsividade ===== */
 
 </style>
 </head>
@@ -380,24 +397,24 @@ table {
 
     <p class="sidebar-section">Módulo 3 — Validação</p>
     <ul class="sidebar-menu">
-      <li><a onclick="show('painel-verificador')" id="nav-painel-verificador" class="active"><span class="icon">📊</span>Painel do Verificador</a></li>
-      <li><a onclick="show('validacao-nfe')" id="nav-validacao-nfe"><span class="icon">📄</span>Validação de NF-e</a></li>
-      <li><a onclick="show('auditoria')" id="nav-auditoria"><span class="icon">🔍</span>Auditoria Anual</a></li>
+      <li><a onclick="show(\'painel-verificador\'); closeSidebar()" id="nav-painel-verificador" class="active"><span class="icon">📊</span>Painel do Verificador</a></li>
+      <li><a onclick="show(\'validacao-nfe\'); closeSidebar()" id="nav-validacao-nfe"><span class="icon">📄</span>Validação de NF-e</a></li>
+      <li><a onclick="show(\'auditoria\'); closeSidebar()" id="nav-auditoria"><span class="icon">🔍</span>Auditoria Anual</a></li>
     </ul>
 
     <p class="sidebar-section">Módulo 4 — Créditos</p>
     <ul class="sidebar-menu">
-      <li><a onclick="show('painel-creditos')" id="nav-painel-creditos"><span class="icon">🏦</span>Painel de Créditos</a></li>
-      <li><a onclick="show('calculo')" id="nav-calculo"><span class="icon">🧮</span>Cálculo de Créditos</a></li>
-      <li><a onclick="show('emissao')" id="nav-emissao"><span class="icon">📜</span>Emissão de CCRLR</a></li>
-      <li><a onclick="show('sinir')" id="nav-sinir"><span class="icon">📡</span>Relatórios SINIR</a></li>
+      <li><a onclick="show(\'painel-creditos\'); closeSidebar()" id="nav-painel-creditos"><span class="icon">🏦</span>Painel de Créditos</a></li>
+      <li><a onclick="show(\'calculo\'); closeSidebar()" id="nav-calculo"><span class="icon">🧮</span>Cálculo de Créditos</a></li>
+      <li><a onclick="show(\'emissao\'); closeSidebar()" id="nav-emissao"><span class="icon">📜</span>Emissão de CCRLR</a></li>
+      <li><a onclick="show(\'sinir\'); closeSidebar()" id="nav-sinir"><span class="icon">📡</span>Relatórios SINIR</a></li>
     </ul>
   </aside>
 
   <!-- ===== MAIN ===== -->
   <div class="main">
-    <div class="topbar">
-      <div class="topbar-title" id="topbar-title">Painel do Verificador</div>
+    <div class="topbar"><div class="topbar-left"><button class="menu-toggle" onclick="toggleSidebar()" aria-label="Abrir menu">☰</button>
+      <div class="topbar-title" id="topbar-title">Painel do Verificador</div></div>
       <div class="topbar-user">
         <span>Verificadora Independente</span>
         <div class="avatar">VI</div>
@@ -446,7 +463,7 @@ table {
         <div class="table-wrap">
           <div class="table-header">
             <h3>NF-e Aguardando Validação</h3>
-            <button class="btn btn-primary btn-sm" onclick="show('validacao-nfe')">📄 Analisar NF-e</button>
+            <button class="btn btn-primary btn-sm" onclick="show(\'validacao-nfe\'); closeSidebar()">📄 Analisar NF-e</button>
           </div>
           <table>
             <thead>
@@ -472,7 +489,7 @@ table {
                 <td>28.920,00</td>
                 <td><span class="badge badge-ok">Vinculado</span></td>
                 <td><span class="badge badge-pending">Pendente</span></td>
-                <td><button class="btn btn-primary btn-sm" onclick="show('validacao-nfe')">Analisar</button></td>
+                <td><button class="btn btn-primary btn-sm" onclick="show(\'validacao-nfe\'); closeSidebar()">Analisar</button></td>
               </tr>
               <tr>
                 <td class="bold">000.412.901</td>
@@ -483,7 +500,7 @@ table {
                 <td>12.060,00</td>
                 <td><span class="badge badge-ok">Vinculado</span></td>
                 <td><span class="badge badge-pending">Pendente</span></td>
-                <td><button class="btn btn-primary btn-sm" onclick="show('validacao-nfe')">Analisar</button></td>
+                <td><button class="btn btn-primary btn-sm" onclick="show(\'validacao-nfe\'); closeSidebar()">Analisar</button></td>
               </tr>
               <tr>
                 <td class="bold">000.413.045</td>
@@ -494,7 +511,7 @@ table {
                 <td>40.500,00</td>
                 <td><span class="badge badge-rejected">Divergência</span></td>
                 <td><span class="badge badge-pending">Pendente</span></td>
-                <td><button class="btn btn-warning btn-sm" onclick="show('validacao-nfe')">Revisar</button></td>
+                <td><button class="btn btn-warning btn-sm" onclick="show(\'validacao-nfe\'); closeSidebar()">Revisar</button></td>
               </tr>
               <tr>
                 <td class="bold">000.413.112</td>
@@ -505,7 +522,7 @@ table {
                 <td>19.100,00</td>
                 <td><span class="badge badge-ok">Vinculado</span></td>
                 <td><span class="badge badge-pending">Pendente</span></td>
-                <td><button class="btn btn-primary btn-sm" onclick="show('validacao-nfe')">Analisar</button></td>
+                <td><button class="btn btn-primary btn-sm" onclick="show(\'validacao-nfe\'); closeSidebar()">Analisar</button></td>
               </tr>
             </tbody>
           </table>
@@ -592,7 +609,7 @@ table {
         </div>
 
         <div class="action-bar">
-          <button class="btn btn-gray" onclick="show('painel-verificador')">← Voltar</button>
+          <button class="btn btn-gray" onclick="show(\'painel-verificador\'); closeSidebar()">← Voltar</button>
           <button class="btn btn-warning" onclick="openModal('modal-correcao')">⏸ Solicitar Correção</button>
           <button class="btn btn-danger" onclick="openModal('modal-rejeicao')">✗ Rejeitar</button>
           <button class="btn btn-success" onclick="openModal('modal-homologacao')">✓ Homologar NF-e</button>
@@ -691,7 +708,7 @@ table {
         <div class="table-wrap">
           <div class="table-header">
             <h3>Créditos por Operador — Maio/2026</h3>
-            <button class="btn btn-primary btn-sm" onclick="show('calculo')">🧮 Novo Cálculo</button>
+            <button class="btn btn-primary btn-sm" onclick="show(\'calculo\'); closeSidebar()">🧮 Novo Cálculo</button>
           </div>
           <table>
             <thead><tr><th>Operador</th><th>CNPJ</th><th>Massa Validada (kg)</th><th>Créditos Gerados</th><th>CCRLR Emitido</th><th>Status</th></tr></thead>
@@ -770,7 +787,7 @@ table {
         <div class="action-bar">
           <button class="btn btn-gray">↩ Limpar</button>
           <button class="btn btn-outline">🔎 Simular</button>
-          <button class="btn btn-success" onclick="show('emissao')">✅ Confirmar e Emitir CCRLR →</button>
+          <button class="btn btn-success" onclick="show(\'emissao\'); closeSidebar()">✅ Confirmar e Emitir CCRLR →</button>
         </div>
       </div>
 
@@ -828,7 +845,7 @@ table {
               <div class="form-group"><label>Hash de Validação</label><input value="a3f8c21...d904e" readonly style="font-family:monospace"/></div>
             </div>
             <div class="action-bar">
-              <button class="btn btn-gray" onclick="show('calculo')">← Revisar Cálculo</button>
+              <button class="btn btn-gray" onclick="show(\'calculo\'); closeSidebar()">← Revisar Cálculo</button>
               <button class="btn btn-outline" onclick="switchTab(document.querySelector('.tab'),'tab-preview')">👁️ Pré-visualizar</button>
               <button class="btn btn-success" onclick="openModal('modal-emissao')">📜 Emitir CCRLR</button>
             </div>
@@ -1022,6 +1039,7 @@ table {
   </div>
 </div>
 
+
 <script>
   const titles = {
     'painel-verificador': 'Painel do Verificador',
@@ -1040,7 +1058,8 @@ table {
     const nav = document.getElementById('nav-' + id);
     if (nav) nav.classList.add('active');
     document.getElementById('topbar-title').textContent = titles[id] || '';
-    document.querySelector('.content').scrollTop = 0;
+    const content = document.querySelector('.content');
+    if (content) content.scrollTop = 0;
   }
 
   function switchTab(el, targetId) {
@@ -1048,17 +1067,52 @@ table {
     parent.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
     parent.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
     el.classList.add('active');
-    parent.getElementById ? parent.getElementById(targetId).classList.add('active')
-      : document.getElementById(targetId).classList.add('active');
+    const target = document.getElementById(targetId);
+    if (target) target.classList.add('active');
   }
 
   function openModal(id) { document.getElementById(id).classList.add('open'); }
   function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
+  function toggleSidebar() {
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.querySelector('.sidebar-overlay');
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('open');
+  }
+
+  function closeSidebar() {
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.querySelector('.sidebar-overlay');
+    if (window.innerWidth <= 768) {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('open');
+    }
+  }
+
   // Fechar modal clicando fora
   document.querySelectorAll('.modal-overlay').forEach(overlay => {
     overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
   });
+
+  // Envolver tabelas para scroll horizontal no mobile
+  document.querySelectorAll('table').forEach(table => {
+    if (!table.parentElement.classList.contains('table-wrap')) {
+      const wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      table.parentNode.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    }
+  });
+
+  // Garantir fechamento ao redimensionar
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) {
+      document.querySelector('.sidebar')?.classList.remove('open');
+      document.querySelector('.sidebar-overlay')?.classList.remove('open');
+    }
+  });
 </script>
+
 <script>window.__CF$cv$params={r:'a33e32823cabc96c',t:'MTc4ODIwMTk3OQ==',u:'01a05924ce037083b7e5067774ffc470',ut:'FEoSsa9IYvYmU7V33nLK36S2mb6ZvQmov2aJzQqLyQo-1788201979-1.2.1.1-RhTwXdI7X9mWdFWU6eY4aFv75rZvvaFH0ITOQUh6zad59xwkB0Z1W.Z4Z6EZrquqvt4MmfH0beRsHUjuev7Yl5GBG2nwaJFDOaPgpTdbdkg',i:60};(function(){if(!document.body)return;var s=document.createElement('script');s.src='/cdn-cgi/challenge-platform/scripts/precursor/main.js';document.head.appendChild(s);})();</script></body>
 </html>
